@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie de photos interactive et accessible</title>
+    <style>
+      body {
+        margin: 2%;
+        background-color: #ffffff;
+        color: #222222;
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+      #image {
+        box-sizing: border-box;
+        width: 600px;
+        max-width: 100%;
+        height: 400px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 5px solid #222222;
+        background-color: #4b2e83;
+        background-image: url('');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        color: #ffffff;
+        font-size: 24px;
+        text-shadow: 0 0 6px #000000, 0 0 6px #000000;
+      }
+      .preview {
+        width: 150px;
+        height: 100px;
+        margin: 5px;
+        border: 3px solid #222222;
+      }
+      .preview:focus {
+        outline: 4px solid #c2410c;
+      }
+    </style>
+  </head>
+  <body onload="addTabFocus()">
+    <main>
+      <h1>Galerie de photos interactive</h1>
+      <p>Passez la souris sur une image ou utilisez la touche Tab du clavier.</p>
 
+      <div id="image">Hover over an image below to display here.</div>
+
+      <img class="preview" src="https://picsum.photos/id/237/600/400" alt="Chiot noir assis sur un plancher en bois" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="https://picsum.photos/id/1025/600/400" alt="Petit chien enroulé dans une couverture" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="https://picsum.photos/id/1074/600/400" alt="Lionne qui regarde droit devant elle" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="https://picsum.photos/id/1084/600/400" alt="Morses allongés sur une plage" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="https://picsum.photos/id/1069/600/400" alt="Méduse orange dans une eau bleue" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+      <img class="preview" src="https://picsum.photos/id/433/600/400" alt="Tête d'un ours brun" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    </main>
+
+    <script>
+      // Souris ou clavier sur une image : afficher son texte et sa photo
+      function upDate(previewPic) {
+        console.log("upDate : " + previewPic.alt + " - " + previewPic.src);
+        let zone = document.getElementById("image");
+        zone.innerHTML = previewPic.alt;
+        zone.style.backgroundImage = "url('" + previewPic.src + "')";
+      }
+
+      // Souris ou clavier qui quitte l'image : tout remettre comme au début
+      function unDo() {
+        console.log("unDo");
+        let zone = document.getElementById("image");
+        zone.style.backgroundImage = "url('')";
+        zone.innerHTML = "Hover over an image below to display here.";
+      }
+
+      // Au chargement de la page : ajouter tabindex à chaque image
+      function addTabFocus() {
+        console.log("Page chargée : ajout des tabindex");
+        let images = document.querySelectorAll(".preview");
+        for (let i = 0; i < images.length; i++) {
+          images[i].setAttribute("tabindex", "0");
+        }
+      }
+    </script>
+  </body>
+</html>
